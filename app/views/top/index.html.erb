@@ -1,5 +1,4 @@
-
-<div class="resident-top">
+﻿<div class="resident-top">
   <header class="resident-header">
     <h1>災害時支援情報共有システム</h1>
 
@@ -41,8 +40,11 @@
 
       <div class="menu-card">
         <h4>支援要請の一覧・対応状況</h4>
-        <p>自分が登録した支援要請の状況を確認します。</p>
-        <p class="menu-status">支援要請一覧機能：今後実装</p>
+        <p>自分が登録した支援要請の状況を確認できます。</p>
+
+        <%= link_to "自分の支援要請一覧を見る",
+          my_support_requests_path,
+          class: "menu-button" %>
       </div>
     </section>
   </main>
