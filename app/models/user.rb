@@ -1,7 +1,8 @@
-class User < ApplicationRecord
+﻿class User < ApplicationRecord
   has_secure_password
 
   has_many :support_requests, dependent: :destroy
+  has_many :support_records, dependent: :destroy
 
   validates :name, presence: true
   validates :email, presence: true,
