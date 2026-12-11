@@ -16,7 +16,6 @@
   validates :category, presence: true,
                        inclusion: { in: CATEGORIES }
   validates :description, presence: true
-  validates :address, presence: true
   validates :status, presence: true,
                      inclusion: { in: STATUSES }
 end
