@@ -1,0 +1,20 @@
+﻿<div class="requests-container">
+  <h1>支援記録の登録</h1>
+
+  <p>支援要請：<%= @support_request.title %></p>
+
+  <%= form_with model: [@support_request, @support_record] do |form| %>
+    <div>
+      <%= form.label :content, "対応内容" %>
+      <%= form.text_area :content, rows: 6, required: true %>
+    </div>
+
+    <div>
+      <%= form.submit "支援記録を登録する" %>
+    </div>
+  <% end %>
+
+  <p>
+    <%= link_to "支援要請一覧に戻る", support_requests_path %>
+  </p>
+</div>

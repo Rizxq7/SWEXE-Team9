@@ -10,7 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_20_035132) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_023124) do
+  create_table "support_records", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "support_request_id", null: false
+    t.text "content", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["support_request_id"], name: "index_support_records_on_support_request_id"
+    t.index ["user_id"], name: "index_support_records_on_user_id"
+  end
+
   create_table "support_requests", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "title", null: false
@@ -34,5 +44,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_20_035132) do
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 
+  add_foreign_key "support_records", "support_requests"
+  add_foreign_key "support_records", "users"
   add_foreign_key "support_requests", "users"
 end

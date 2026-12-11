@@ -14,6 +14,7 @@
             <th>内容</th>
             <th>住所</th>
             <th>対応状況</th>
+            <th>支援記録</th>
           </tr>
         </thead>
         <tbody>
@@ -23,9 +24,24 @@
               <td><%= request.description %></td>
               <td><%= request.address %></td>
               <td>
-                <span class="request-status">
+                <span class="request-status status-<%= { '未対応' => 'pending', '対応中' => 'in-progress', '対応済み' => 'completed' }[request.status] %>">
                   <%= request.status %>
                 </span>
+
+                <%= form_with url: update_status_support_request_path(request),
+                              method: :patch do |form| %>
+                  <%= form.select :status,
+                      SupportRequest::STATUSES,
+                      selected: request.status %>
+                  <%= form.submit "変更する" %>
+                <% end %>
+              </td>
+              <td>
+                <%= link_to "支援記録一覧",
+                    support_request_support_records_path(request) %>
+                <br>
+                <%= link_to "支援記録を登録",
+                    new_support_request_support_record_path(request) %>
               </td>
             </tr>
           <% end %>

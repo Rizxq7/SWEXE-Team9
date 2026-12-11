@@ -252,3 +252,26 @@
     font-size: 14px;
   }
 }
+/* 支援要請の対応状況 */
+.request-status {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.request-status.status-pending {
+  color: #b91c1c;
+  background-color: #fee2e2;
+}
+
+.request-status.status-in-progress {
+  color: #92400e;
+  background-color: #fef3c7;
+}
+
+.request-status.status-completed {
+  color: #166534;
+  background-color: #dcfce7;
+}

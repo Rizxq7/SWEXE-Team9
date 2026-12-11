@@ -1,0 +1,37 @@
+﻿<div class="requests-container">
+  <h1>支援記録一覧</h1>
+
+  <p>支援要請：<%= @support_request.title %></p>
+
+  <% if @support_records.any? %>
+    <table class="requests-table">
+      <thead>
+        <tr>
+          <th>対応内容</th>
+          <th>対応職員</th>
+          <th>登録日時</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @support_records.each do |record| %>
+          <tr>
+            <td><%= record.content %></td>
+            <td><%= record.user.name %></td>
+            <td><%= l(record.created_at, format: :short) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>まだ支援記録は登録されていません。</p>
+  <% end %>
+
+  <p>
+    <%= link_to "支援記録を追加する",
+        new_support_request_support_record_path(@support_request) %>
+  </p>
+
+  <p>
+    <%= link_to "支援要請一覧に戻る", support_requests_path %>
+  </p>
+</div>

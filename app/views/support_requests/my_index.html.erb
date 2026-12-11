@@ -1,0 +1,28 @@
+﻿<div class="requests-container">
+  <h1>自分の支援要請一覧</h1>
+  <p>自分が登録した支援要請と対応状況を確認できます。</p>
+
+  <% if @support_requests.any? %>
+    <% @support_requests.each do |request| %>
+      <div class="request-card">
+        <h2><%= request.title %></h2>
+        <p><strong>カテゴリー：</strong><%= request.category %></p>
+        <p><strong>内容：</strong><%= request.description %></p>
+        <p><strong>届け先：</strong><%= request.address %></p>
+
+        <p>
+          <strong>対応状況：</strong>
+          <span class="request-status status-<%= { '未対応' => 'pending', '対応中' => 'in-progress', '対応済み' => 'completed' }[request.status] %>">
+            <%= request.status %>
+          </span>
+        </p>
+
+        <p><strong>登録日時：</strong><%= request.created_at.strftime("%Y/%m/%d %H:%M") %></p>
+      </div>
+    <% end %>
+  <% else %>
+    <p>登録した支援要請はありません。</p>
+  <% end %>
+
+  <%= link_to "住民トップページに戻る", top_index_path %>
+</div>
