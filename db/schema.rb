@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_04_023124) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_030312) do
   create_table "support_records", force: :cascade do |t|
     t.integer "user_id", null: false
     t.integer "support_request_id", null: false
@@ -26,7 +26,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_023124) do
     t.string "title", null: false
     t.string "category", null: false
     t.text "description", null: false
-    t.string "address", null: false
+    t.string "address"
     t.string "status", default: "未対応", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -38,7 +38,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_023124) do
     t.string "email", null: false
     t.string "password_digest", null: false
     t.string "address", null: false
-    t.string "role", null: false
+    t.string "role", default: "resident", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_users_on_email", unique: true

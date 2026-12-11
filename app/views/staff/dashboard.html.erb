@@ -1,17 +1,75 @@
-﻿<h1>自治体職員メニュー</h1>
+﻿
+<div class="staff-top">
+  <header class="staff-header">
+    <h1>災害時支援情報共有システム</h1>
 
-<p>自治体職員用の管理画面です。</p>
+    <%= button_to "ログアウト",
+        logout_path,
+        method: :delete,
+        class: "logout-button" %>
+  </header>
 
-<h2>支援要請の管理</h2>
+  <main class="staff-main">
 
-<p>現在の登録件数：<%= @support_request_count %> 件</p>
+    <!-- 管理画面の説明 -->
+    <section class="staff-welcome">
+      <p class="staff-label">ADMINISTRATOR</p>
+      <h2>自治体職員用管理画面</h2>
+      <p>住民からの支援要請を確認し、必要な支援を管理できます。</p>
+    </section>
 
-<ul>
-  <li>
-    <%= link_to "支援要請一覧を確認する", support_requests_path %>
-  </li>
-</ul>
+    <!-- 支援要請の登録状況 -->
+    <section class="staff-summary">
+      <h3>支援要請の登録状況</h3>
 
-<p>
-  <%= link_to "ログアウト", logout_path, data: { turbo_method: :delete } %>
-</p>
+      <div class="staff-count-grid">
+
+        <div class="staff-count-card pending">
+          <p>未対応</p>
+          <strong><%= @pending_count %></strong>
+          <span>件</span>
+        </div>
+
+        <div class="staff-count-card in-progress">
+          <p>対応中</p>
+          <strong><%= @in_progress_count %></strong>
+          <span>件</span>
+        </div>
+
+        <div class="staff-count-card completed">
+          <p>対応済み</p>
+          <strong><%= @completed_count %></strong>
+          <span>件</span>
+        </div>
+
+      </div>
+
+      <p class="total-count">
+        全登録件数：<%= @support_request_count %> 件
+      </p>
+    </section>
+
+    <!-- 管理メニュー -->
+    <section class="staff-menu">
+      <h3>管理メニュー</h3>
+
+      <div class="staff-menu-card">
+        <div class="staff-menu-icon">📑</div>
+
+        <div class="staff-menu-content">
+          <h4>支援要請一覧</h4>
+
+          <p>
+            住民から登録された支援要請を一覧で確認できます。
+            要請内容や対応状況を確認しましょう。
+          </p>
+
+          <%= link_to "支援要請一覧を確認する",
+              support_requests_path,
+              class: "menu-button" %>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
